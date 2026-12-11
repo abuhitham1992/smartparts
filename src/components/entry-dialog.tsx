@@ -26,14 +26,17 @@ type Field = {
   label: DictKey;
   type?: "number" | "email" | "date";
   options?: string[];
+  optionLabel?: (option: string) => string;
 };
 export function EntryDialog({
   title,
   fields,
   onSave,
+  optional = false,
 }: {
   title: DictKey;
   fields: Field[];
+  optional?: boolean;
   onSave: (data: Record<string, string>) => void;
 }) {
   const { t, dir, dataLabel } = useI18n();
@@ -41,7 +44,7 @@ export function EntryDialog({
   const [values, setValues] = useState<Record<string, string>>({});
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (fields.some((field) => !values[field.key]?.trim())) return;
+    if (!optional && fields.some((field) => !values[field.key]?.trim())) return;
     onSave(values);
     setValues({});
     setOpen(false);
@@ -60,7 +63,10 @@ export function EntryDialog({
       >
         <DialogHeader className="text-start">
           <DialogTitle>{t(title)}</DialogTitle>
-          <DialogDescription>{t("sessionOnly")}</DialogDescription>
+          <DialogDescription>
+            {optional ? `${t("optionalFields")} · ` : ""}
+            {t("sessionOnly")}
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={submit} className="grid gap-4">
           {fields.map((field) => (
@@ -71,7 +77,7 @@ export function EntryDialog({
                   dir={dir}
                   value={values[field.key] ?? ""}
                   onValueChange={(value) => setValues((prev) => ({ ...prev, [field.key]: value }))}
-                  required
+                  required={!optional}
                 >
                   <SelectTrigger id={`entry-${field.key}`}>
                     <SelectValue placeholder={t(field.label)} />
@@ -79,7 +85,7 @@ export function EntryDialog({
                   <SelectContent>
                     {field.options.map((option) => (
                       <SelectItem key={option} value={option}>
-                        {dataLabel(option)}
+                        {field.optionLabel ? field.optionLabel(option) : dataLabel(option)}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -90,7 +96,7 @@ export function EntryDialog({
                   type={field.type ?? "text"}
                   min={field.type === "number" ? 0 : undefined}
                   step={field.type === "number" ? "any" : undefined}
-                  required
+                  required={!optional}
                   value={values[field.key] ?? ""}
                   onChange={(event) =>
                     setValues((prev) => ({ ...prev, [field.key]: event.target.value }))

@@ -17,6 +17,8 @@ const tone: Record<string, string> = {
   inStock: "bg-success/15 text-success",
   approved: "bg-success/15 text-success",
   delivered: "bg-success/15 text-success",
+  ordered: "bg-primary/10 text-primary",
+  inTransit: "bg-primary/10 text-primary",
   active: "bg-success/15 text-success",
   low: "bg-warning/20 text-warning-foreground",
   pending: "bg-warning/20 text-warning-foreground",

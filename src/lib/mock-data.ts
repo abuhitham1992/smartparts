@@ -16,22 +16,26 @@ export type Part = {
   image?: string | undefined;
 };
 export type Criticality = "critical" | "important" | "normal";
+export type SpStatus = "pending" | "approved" | "ordered" | "inTransit" | "delivered" | "rejected";
+export const spStatuses: SpStatus[] = ["pending", "approved", "ordered", "inTransit", "delivered", "rejected"];
+/** External procurement (SP / Indent). Every field except id is optional by design. */
 export type Indent = {
   id: string;
-  no: string;
-  requester: string;
-  date: string;
-  items: number;
-  priority: "high" | "medium" | "normal";
-  status: "approved" | "pending" | "rejected" | "draft";
+  spNo?: string;
+  indentNo?: string;
+  prNo?: string;
+  sapNo?: string;
+  description?: string;
+  eta?: string;
+  status?: SpStatus;
 };
+/** Local purchase request. Every field except id is optional by design. */
 export type LocalOrder = {
   id: string;
-  no: string;
-  supplier: string;
-  date: string;
-  amount: number;
-  status: "approved" | "pending" | "delivered" | "rejected";
+  prNo?: string;
+  sapNo?: string;
+  description?: string;
+  deliveryDate?: string;
 };
 export type Notice = {
   id: string;
@@ -221,86 +225,18 @@ export const parts: Part[] = [
 ];
 
 export const indents: Indent[] = [
-  {
-    id: "1",
-    no: "IND-2026-0412",
-    requester: "Eng. Khalid",
-    date: "2026-12-04",
-    items: 5,
-    priority: "high",
-    status: "pending",
-  },
-  {
-    id: "2",
-    no: "IND-2026-0411",
-    requester: "Eng. Sara",
-    date: "2026-12-03",
-    items: 2,
-    priority: "normal",
-    status: "approved",
-  },
-  {
-    id: "3",
-    no: "SP-2026-0098",
-    requester: "Maint. Team B",
-    date: "2026-12-02",
-    items: 8,
-    priority: "medium",
-    status: "draft",
-  },
-  {
-    id: "4",
-    no: "IND-2026-0405",
-    requester: "Eng. Omar",
-    date: "2026-11-29",
-    items: 1,
-    priority: "normal",
-    status: "rejected",
-  },
-  {
-    id: "5",
-    no: "SP-2026-0095",
-    requester: "Substation 2",
-    date: "2026-11-28",
-    items: 12,
-    priority: "high",
-    status: "approved",
-  },
+  { id: "1", spNo: "SP-2026-0098", indentNo: "IND-2026-0412", prNo: "PR-10045871", sapNo: "104000013", description: "Solenoid valve 24VDC", eta: "2027-01-15", status: "inTransit" },
+  { id: "2", spNo: "SP-2026-0095", indentNo: "IND-2026-0411", prNo: "PR-10045860", sapNo: "104000004", description: "Thermal overload relay LRD22", eta: "2027-02-01", status: "ordered" },
+  { id: "3", spNo: "SP-2026-0091", indentNo: "IND-2026-0405", sapNo: "104000010", description: "Terminal block 6mm²", status: "pending" },
+  { id: "4", spNo: "SP-2026-0087", indentNo: "IND-2026-0398", prNo: "PR-10045790", sapNo: "104000001", description: "MCB 3P 63A C-curve", eta: "2026-12-02", status: "delivered" },
+  { id: "5", spNo: "SP-2026-0084", prNo: "PR-10045781", description: "VFD 15kW 400V", eta: "2027-03-10", status: "approved" },
 ];
 
 export const localOrders: LocalOrder[] = [
-  {
-    id: "1",
-    no: "PR-10045871",
-    supplier: "Al-Noor Electric",
-    date: "2026-12-04",
-    amount: 18450,
-    status: "pending",
-  },
-  {
-    id: "2",
-    no: "PR-10045860",
-    supplier: "Gulf Cables Co.",
-    date: "2026-12-01",
-    amount: 62300,
-    status: "approved",
-  },
-  {
-    id: "3",
-    no: "PR-10045822",
-    supplier: "Power Tech Trading",
-    date: "2026-11-25",
-    amount: 7900,
-    status: "delivered",
-  },
-  {
-    id: "4",
-    no: "PR-10045810",
-    supplier: "Al-Noor Electric",
-    date: "2026-11-22",
-    amount: 3150,
-    status: "rejected",
-  },
+  { id: "1", prNo: "PR-10045871", sapNo: "104000005", description: "Cable 4×16mm² Cu", deliveryDate: "2026-12-04" },
+  { id: "2", prNo: "PR-10045860", sapNo: "104000007", description: "PT100 temperature sensor", deliveryDate: "2026-12-01" },
+  { id: "3", prNo: "PR-10045822", sapNo: "104000009", description: "Limit switch XCK" },
+  { id: "4", prNo: "PR-10045810", description: "Contactor 40A 230VAC coil", deliveryDate: "2026-11-22" },
 ];
 
 export const notifications: Notice[] = [

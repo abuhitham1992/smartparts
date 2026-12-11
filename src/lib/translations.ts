@@ -164,6 +164,21 @@ const en = {
   rejected: "Rejected",
   draft: "Draft",
   delivered: "Delivered",
+  spNo: "SP no.",
+  spIndentNo: "Indent no.",
+  sapNoCol: "SAP no.",
+  partDescription: "Part description",
+  eta: "Estimated arrival",
+  spStatus: "SP status",
+  deliveryDate: "Delivery date to Commercial",
+  newSp: "New SP / Indent",
+  newLocalOrder: "New local order",
+  trackSearch: "Search by SP, Indent, PR, SAP no. or description…",
+  allStatuses: "All statuses",
+  noRecords: "No matching records",
+  optionalFields: "All fields are optional — fill in what you know now and complete the rest later.",
+  ordered: "Ordered",
+  inTransit: "In transit",
 } as const;
 
 export type DictKey = keyof typeof en;
@@ -334,6 +349,21 @@ const ar: Record<DictKey, string> = {
   rejected: "مرفوض",
   draft: "مسودة",
   delivered: "تم التسليم",
+  spNo: "رقم SP",
+  spIndentNo: "رقم Indent",
+  sapNoCol: "رقم الساب",
+  partDescription: "وصف القطعة",
+  eta: "موعد الوصول التقريبي",
+  spStatus: "حالة الـ SP",
+  deliveryDate: "تاريخ التسليم للتجارية",
+  newSp: "SP / Indent جديد",
+  newLocalOrder: "طلب محلي جديد",
+  trackSearch: "ابحث برقم SP أو Indent أو PR أو الساب أو الوصف…",
+  allStatuses: "كل الحالات",
+  noRecords: "لا توجد سجلات مطابقة",
+  optionalFields: "جميع الحقول اختيارية — أدخل ما تعرفه الآن وأكمل الباقي لاحقاً.",
+  ordered: "تم الطلب",
+  inTransit: "في الطريق",
 };
 
 export const dict = { en, ar } as const;

@@ -1,17 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { EntryDialog } from "@/components/entry-dialog";
 import { useInventory } from "@/lib/inventory-state";
-import { PageHeader, StatusBadge } from "@/components/page";
+import { PageHeader } from "@/components/page";
 import { DataTable } from "@/components/data-table";
+import { TrackingToolbar, dash } from "@/components/tracking-toolbar";
 import { useI18n } from "@/lib/i18n";
+import { compact, filterOrders } from "@/lib/tracking";
 
 export const Route = createFileRoute("/orders")({
+  validateSearch: (search: Record<string, unknown>): { q?: string } =>
+    typeof search["q"] === "string" && search["q"] ? { q: search["q"] } : {},
   head: () => ({
     meta: [
       { title: "Local Orders / PR — Smart Spare Parts" },
-      { name: "description", content: "Local purchase requisitions." },
+      { name: "description", content: "Track local purchase requests and delivery to Commercial." },
       { property: "og:title", content: "Local Orders / PR — Smart Spare Parts" },
-      { property: "og:description", content: "Local purchase requisitions." },
+      { property: "og:description", content: "Track local purchase requests and delivery to Commercial." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -20,51 +24,43 @@ export const Route = createFileRoute("/orders")({
 });
 
 function OrdersPage() {
-  const { orders: localOrders, setOrders } = useInventory();
-  const { lang, dataLabel } = useI18n();
-  const fmt = new Intl.NumberFormat(lang === "ar" ? "ar-SA" : "en-US", {
-    style: "currency",
-    currency: "SAR",
-  });
+  const { t } = useI18n();
+  const { orders, setOrders } = useInventory();
+  const { q = "" } = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const rows = filterOrders(orders, q);
   return (
     <div>
       <PageHeader
         title="navOrders"
         action={
           <EntryDialog
-            title="newPR"
+            title="newLocalOrder"
+            optional
             fields={[
-              { key: "no", label: "prNo" },
-              { key: "supplier", label: "supplier" },
-              { key: "date", label: "date", type: "date" },
-              { key: "amount", label: "amount", type: "number" },
+              { key: "prNo", label: "prNo" },
+              { key: "sapNo", label: "sapNoCol" },
+              { key: "description", label: "partDescription" },
+              { key: "deliveryDate", label: "deliveryDate", type: "date" },
             ]}
-            onSave={(d) =>
-              setOrders((prev) => [
-                ...prev,
-                {
-                  id: crypto.randomUUID(),
-                  no: d["no"] ?? "",
-                  supplier: d["supplier"] ?? "",
-                  date: d["date"] ?? "",
-                  amount: Number(d["amount"]),
-                  status: "pending",
-                },
-              ])
-            }
+            onSave={(d) => setOrders((prev) => [{ id: crypto.randomUUID(), ...compact(d) }, ...prev])}
           />
         }
       />
+      <TrackingToolbar
+        q={q}
+        onQuery={(v) => navigate({ to: ".", search: { q: v || undefined }, replace: true })}
+      />
       <DataTable
-        rows={localOrders}
+        rows={rows}
         cols={[
-          { key: "prNo", cell: (r) => <span className="font-mono text-xs">{r.no}</span> },
-          { key: "supplier", cell: (r) => dataLabel(r.supplier) },
-          { key: "date", cell: (r) => r.date },
-          { key: "amount", cell: (r) => <span className="font-mono">{fmt.format(r.amount)}</span> },
-          { key: "status", cell: (r) => <StatusBadge value={r.status} /> },
+          { key: "prNo", cell: (r) => <span className="font-mono text-xs">{dash(r.prNo)}</span> },
+          { key: "sapNoCol", cell: (r) => <span className="font-mono text-xs">{dash(r.sapNo)}</span> },
+          { key: "partDescription", cell: (r) => dash(r.description) },
+          { key: "deliveryDate", cell: (r) => dash(r.deliveryDate) },
         ]}
       />
+      {rows.length === 0 && <p className="py-8 text-center text-sm text-muted-foreground">{t("noRecords")}</p>}
     </div>
   );
 }
