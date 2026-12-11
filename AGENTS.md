@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+## Application architecture
+- Keep demo records in the shared InventoryProvider so changes are reflected across pages; replace its boundary with connected data when integrating services.
+- Keep localization and theme preferences in separate providers, persisting only these preferences in browser storage to avoid mixing demo records with real data.
+- Each content section has its own TanStack route with leaf metadata; keep search filters in route search parameters so navigation preserves them.
+- Treat SAP sync and assistant results as explicitly demo-only until real services are connected; never show a successful real connection without verification.
+- Excel import/export uses SheetJS (xlsx, CDN tarball) loaded via dynamic import in the browser; why: avoids vulnerable npm build and keeps it out of SSR.
+- Parts import/image-matching rules live in src/lib/parts-io.ts with tests; why: pure, testable contract for later backend wiring.
+- Search photo analysis uses bounded catalog data and direct visual/label inspection in a server function; never invent catalog IDs or claim calibrated confidence, because catalog photos may be missing.
+- Camera streams belong to the camera control and stop on capture, close and unmount; native device capture remains available when live camera access fails.
