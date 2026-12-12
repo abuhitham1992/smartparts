@@ -8,7 +8,7 @@ import { useI18n } from "@/lib/i18n";
 import { compact, filterOrders } from "@/lib/tracking";
 
 export const Route = createFileRoute("/orders")({
-  validateSearch: (search: Record<string, unknown>): { q?: string } =>
+  validateSearch: (search: Record<string, unknown>): { q?: string | undefined } =>
     typeof search["q"] === "string" && search["q"] ? { q: search["q"] } : {},
   head: () => ({
     meta: [

@@ -27,7 +27,7 @@ export type Indent = {
   sapNo?: string;
   description?: string;
   eta?: string;
-  status?: SpStatus;
+  status?: SpStatus | undefined;
 };
 /** Local purchase request. Every field except id is optional by design. */
 export type LocalOrder = {
