@@ -348,9 +348,12 @@ export const monthlyMovements = [
   { month: 11, issued: 445, received: 600 },
   { month: 12, issued: 300, received: 260 },
 ];
+export type MovementType = "issue" | "receipt" | "stockIn" | "stockOut";
+export const movementTypes: MovementType[] = ["issue", "receipt", "stockIn", "stockOut"];
 export type Movement = {
   id: string;
-  type: "issue" | "receipt";
+  type: MovementType;
+  read?: boolean;
   code: string;
   qty: number;
   at: string;
@@ -396,6 +399,25 @@ export const movements: Movement[] = [
     qty: 12,
     at: "2026-12-04T09:00:00",
     ref: "IND-2026-0411",
+    read: true,
+  },
+  {
+    id: "m6",
+    type: "stockIn",
+    code: "TB-6MM",
+    qty: 30,
+    at: "2026-12-03T10:30:00",
+    ref: "ADJ-2026-014",
+    read: true,
+  },
+  {
+    id: "m7",
+    type: "stockOut",
+    code: "MCB-C63-3P",
+    qty: 1,
+    at: "2026-12-02T16:45:00",
+    ref: "ADJ-2026-013",
+    read: true,
   },
 ];
 

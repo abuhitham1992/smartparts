@@ -20,10 +20,11 @@ import {
 import { PageHeader, StatusBadge } from "@/components/page";
 import { useI18n } from "@/lib/i18n";
 import { useInventory } from "@/lib/inventory-state";
+import { isOutbound } from "@/lib/movements";
 import {
   inventoryValueUsd,
   monthlyMovements,
-  movements,
+
   sapNumber,
   stockStatus,
 } from "@/lib/mock-data";
@@ -50,7 +51,7 @@ export const Route = createFileRoute("/")({
 
 function Dashboard() {
   const { t, lang, dataLabel } = useI18n();
-  const { parts } = useInventory();
+  const { parts, movements } = useInventory();
   const locale = lang === "ar" ? "ar-SA-u-nu-latn" : "en-US";
   const rtl = lang === "ar";
   const counts = { inStock: 0, low: 0, out: 0 };
@@ -300,15 +301,15 @@ function Dashboard() {
             <CardTitle className="text-base">{t("latestMovements")}</CardTitle>
           </CardHeader>
           <CardContent className="divide-y">
-            {movements.map((m) => (
+            {movements.slice(0, 5).map((m) => (
               <div
                 key={m.id}
                 className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 py-2.5"
               >
                 <div
-                  className={`flex size-8 items-center justify-center rounded-md ${m.type === "issue" ? "bg-chart-1/15 text-chart-1" : "bg-chart-2/15 text-chart-2"}`}
+                  className={`flex size-8 items-center justify-center rounded-md ${isOutbound(m.type) ? "bg-chart-1/15 text-chart-1" : "bg-chart-2/15 text-chart-2"}`}
                 >
-                  {m.type === "issue" ? (
+                  {isOutbound(m.type) ? (
                     <ArrowUpRight className="size-4" />
                   ) : (
                     <ArrowDownLeft className="size-4" />
@@ -322,7 +323,7 @@ function Dashboard() {
                 </div>
                 <div className="text-end">
                   <div className="font-mono text-sm" dir="ltr">
-                    {m.type === "issue" ? "−" : "+"}
+                    {isOutbound(m.type) ? "−" : "+"}
                     {m.qty}
                   </div>
                   <div className="text-[11px] text-muted-foreground">
