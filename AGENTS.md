@@ -37,3 +37,4 @@ use the editor.
 - Parts import/image-matching rules live in src/lib/parts-io.ts with tests; why: pure, testable contract for later backend wiring.
 - Search photo analysis uses bounded catalog data and direct visual/label inspection in a server function; never invent catalog IDs or claim calibrated confidence, because catalog photos may be missing.
 - Camera streams belong to the camera control and stop on capture, close and unmount; native device capture remains available when live camera access fails.
+- Record stock movements through InventoryProvider.recordMovement and applyMovement so quantities and unread activity entries update together; why: one shared log keeps the dashboard and notification center consistent.

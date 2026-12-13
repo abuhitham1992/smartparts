@@ -26,6 +26,8 @@ export const Route = createFileRoute("/parts")({
       { name: "description", content: "Electrical spare parts inventory with Excel import and export." },
       { property: "og:title", content: "Spare Parts — Smart Spare Parts" },
       { property: "og:description", content: "Electrical spare parts inventory with Excel import and export." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: PartsPage,

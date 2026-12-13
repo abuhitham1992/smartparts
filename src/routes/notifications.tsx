@@ -5,6 +5,8 @@ import {
   ArrowDownLeft,
   ArrowUpRight,
   ClipboardList,
+  Mail,
+  MailCheck,
   Plus,
   RefreshCw,
   ShoppingCart,
@@ -80,10 +82,8 @@ function NotificationsPage() {
 
   return (
     <div className="max-w-4xl">
-      <PageHeader
-        title="navNotifications"
-        action={
-          <div className="flex gap-2">
+      <PageHeader title="navNotifications" />
+          <div className="mb-4 flex flex-wrap gap-2">
             <Button
               size="sm"
               variant="outline"
@@ -98,8 +98,6 @@ function NotificationsPage() {
             </Button>
             <MovementDialog />
           </div>
-        }
-      />
       <Tabs
         dir={dir}
         value={alertsTab ? "alerts" : "log"}
@@ -156,28 +154,29 @@ function NotificationsPage() {
               </SelectContent>
             </Select>
           </div>
-          <div className="space-y-2" data-testid="activity-log">
+          <div className="space-y-2" data-testid="activity-log" aria-live="polite" aria-relevant="additions">
             {rows.map((m) => {
               const out = isOutbound(m.type);
               const p = partOf(m.code);
               return (
                 <Card key={m.id} data-testid="movement" className={m.read ? "opacity-75" : "border-s-4 border-s-primary"}>
-                  <CardContent className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 p-3">
+                  <CardContent className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3 p-3">
                     <div className={`flex size-9 items-center justify-center rounded-md ${out ? "bg-chart-1/15 text-chart-1" : "bg-chart-2/15 text-chart-2"}`}>
                       {out ? <ArrowUpRight className="size-4" /> : <ArrowDownLeft className="size-4" />}
                     </div>
                     <div className="min-w-0">
-                      <div className="truncate text-sm font-medium">
+                      <div className="break-words text-sm font-medium">
                         {t(m.type)} · {p ? (lang === "ar" ? p.nameAr : p.nameEn) : m.code}
                       </div>
-                      <div className="truncate text-xs text-muted-foreground">
-                        <span className="font-mono">{m.code}</span> · <span className="font-mono">{m.ref}</span> · <time dateTime={m.at}>{fmt.format(new Date(m.at))}</time>
+                      <div className="break-all text-xs text-muted-foreground">
+                        <span className="font-mono">{m.code}</span> · <span className="font-mono">{m.ref}</span>
                       </div>
+                      <time className="block text-xs text-muted-foreground" dateTime={m.at}>{fmt.format(new Date(m.at))}</time>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-col items-center gap-1 sm:flex-row sm:gap-2">
                       <span className="font-mono text-sm" dir="ltr">{out ? "−" : "+"}{m.qty}</span>
-                      <Button size="sm" variant="ghost" className="h-7 px-2 text-xs" onClick={() => toggle(m.id)}>
-                        {m.read ? t("markUnread") : t("markRead")}
+                      <Button size="icon" variant="ghost" aria-label={m.read ? t("markUnread") : t("markRead")} title={m.read ? t("markUnread") : t("markRead")} onClick={() => toggle(m.id)}>
+                        {m.read ? <MailCheck className="size-4" /> : <Mail className="size-4" />}
                       </Button>
                     </div>
                   </CardContent>
@@ -205,7 +204,7 @@ function MovementDialog() {
   const submit = (e: FormEvent) => {
     e.preventDefault();
     const r = recordMovement({ type, code, qty: Number(qty), ref: ref.trim() || "—" });
-    if (!r.ok) return setError(t(r.error === "notEnoughStock" ? "notEnoughStock" : "required"));
+    if (!r.ok) return setError(t(r.error === "notEnoughStock" ? "notEnoughStock" : "invalidMovement"));
     toast.success(t("movementSaved"));
     setOpen(false);
     setCode(""); setQty(""); setRef(""); setError("");
@@ -215,7 +214,7 @@ function MovementDialog() {
       <DialogTrigger asChild>
         <Button size="sm"><Plus />{t("recordMovement")}</Button>
       </DialogTrigger>
-      <DialogContent dir={dir} className="w-[calc(100%-2rem)] rounded-lg">
+      <DialogContent dir={dir} className="max-h-[90dvh] w-[calc(100%-2rem)] overflow-y-auto rounded-lg">
         <DialogHeader className="text-start">
           <DialogTitle>{t("recordMovement")}</DialogTitle>
           <DialogDescription>{t("sessionOnly")}</DialogDescription>

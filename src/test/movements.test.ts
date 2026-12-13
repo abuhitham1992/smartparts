@@ -13,6 +13,14 @@ describe("stock movements", () => {
     const r = applyMovement([part], { type: "receipt", code: "A", qty: 10 });
     expect(r.ok && r.parts[0]?.qty).toBe(15);
   });
+  it("stock-in increases stock", () => {
+    const r = applyMovement([part], { type: "stockIn", code: "A", qty: 4 });
+    expect(r.ok && r.parts[0]?.qty).toBe(9);
+  });
+  it("stock-out reduces stock", () => {
+    const r = applyMovement([part], { type: "stockOut", code: "A", qty: 4 });
+    expect(r.ok && r.parts[0]?.qty).toBe(1);
+  });
   it("cannot issue more than available stock", () => {
     expect(applyMovement([part], { type: "stockOut", code: "A", qty: 6 })).toEqual({ ok: false, error: "notEnoughStock" });
   });

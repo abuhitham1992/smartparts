@@ -7,3 +7,5 @@
 - [x] Apply confirmed name: Smart Spare Parts
 - [x] Three-mode search, photo analysis, camera capture and item details/edit
 - [x] Search tests and desktop/mobile flow verification
+- [x] Complete notifications activity log, movement recording, filters and read state
+- [x] Verify movement flows and mobile Arabic layout

@@ -17,12 +17,12 @@ export function applyMovement(
 export type ReadFilter = "unread" | "read";
 export function filterMovements(
   list: Movement[],
-  { type, state, q = "" }: { type?: MovementType | undefined; state?: ReadFilter | undefined; q?: string },
+  { type, state, q = "" }: { type?: MovementType | undefined; state?: ReadFilter | undefined; q?: string | undefined },
 ) {
   const query = q.trim().toLocaleLowerCase();
   return list
     .filter((m) => !type || m.type === type)
     .filter((m) => !state || (state === "read" ? m.read : !m.read))
     .filter((m) => !query || [m.code, m.ref].some((v) => v.toLocaleLowerCase().includes(query)))
-    .sort((a, b) => b.at.localeCompare(a.at));
+    .sort((a, b) => new Date(b.at).getTime() - new Date(a.at).getTime());
 }
