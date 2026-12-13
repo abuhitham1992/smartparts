@@ -6,6 +6,7 @@ import { DataTable } from "@/components/data-table";
 import { TrackingToolbar, dash } from "@/components/tracking-toolbar";
 import { useI18n } from "@/lib/i18n";
 import { compact, filterOrders } from "@/lib/tracking";
+import { sapNumber } from "@/lib/mock-data";
 
 export const Route = createFileRoute("/orders")({
   validateSearch: (search: Record<string, unknown>): { q?: string | undefined } =>
@@ -25,7 +26,7 @@ export const Route = createFileRoute("/orders")({
 
 function OrdersPage() {
   const { t } = useI18n();
-  const { orders, setOrders } = useInventory();
+  const { orders, setOrders, parts } = useInventory();
   const { q = "" } = Route.useSearch();
   const navigate = Route.useNavigate();
   const rows = filterOrders(orders, q);

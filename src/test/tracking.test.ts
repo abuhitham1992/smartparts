@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compact, filterIndents, filterOrders } from "@/lib/tracking";
+import { compact, filterIndents, filterOrders, indentsForPart, ordersForPart } from "@/lib/tracking";
 import type { Indent } from "@/lib/mock-data";
 
 const rows: Indent[] = [
@@ -21,5 +21,13 @@ describe("tracking", () => {
   });
   it("searches local orders by PR", () => {
     expect(filterOrders([{ id: "1", prNo: "PR-7" }, { id: "2" }], "pr-7")).toHaveLength(1);
+  });
+  it("shows an SP/Indent beside only its linked spare part", () => {
+    const linked = [{ id: "sp1", partId: "part-1", spNo: "SP-1" }, { id: "sp2", partId: "part-2", spNo: "SP-2" }];
+    expect(indentsForPart(linked, "part-1").map((row) => row.spNo)).toEqual(["SP-1"]);
+  });
+  it("shows a local order beside only its linked spare part", () => {
+    const linked = [{ id: "pr1", partId: "part-1", prNo: "PR-1" }, { id: "pr2", prNo: "PR-2" }];
+    expect(ordersForPart(linked, "part-1").map((row) => row.prNo)).toEqual(["PR-1"]);
   });
 });

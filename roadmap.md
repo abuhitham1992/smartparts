@@ -9,3 +9,4 @@
 - [x] Search tests and desktop/mobile flow verification
 - [x] Complete notifications activity log, movement recording, filters and read state
 - [x] Verify movement flows and mobile Arabic layout
+- [ ] Link SP/Indents and local orders to catalog parts and show them in Spare Parts

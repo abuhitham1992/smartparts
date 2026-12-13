@@ -19,6 +19,16 @@ export function filterOrders(rows: LocalOrder[], query: string) {
   return rows.filter((r) => matches([r.prNo, r.sapNo, r.description], query));
 }
 
+/** Returns only external procurement requests explicitly linked to this catalog part. */
+export function indentsForPart(rows: Indent[], partId: string) {
+  return rows.filter((row) => row.partId === partId);
+}
+
+/** Returns only local purchase requests explicitly linked to this catalog part. */
+export function ordersForPart(rows: LocalOrder[], partId: string) {
+  return rows.filter((row) => row.partId === partId);
+}
+
 /** Builds a record from form values, keeping only fields the user actually filled in. */
 export function compact<T extends Record<string, string>>(values: T): Partial<T> {
   return Object.fromEntries(

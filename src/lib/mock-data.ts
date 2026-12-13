@@ -21,6 +21,7 @@ export const spStatuses: SpStatus[] = ["pending", "approved", "ordered", "inTran
 /** External procurement (SP / Indent). Every field except id is optional by design. */
 export type Indent = {
   id: string;
+  partId?: string;
   spNo?: string;
   indentNo?: string;
   prNo?: string;
@@ -32,6 +33,7 @@ export type Indent = {
 /** Local purchase request. Every field except id is optional by design. */
 export type LocalOrder = {
   id: string;
+  partId?: string;
   prNo?: string;
   sapNo?: string;
   description?: string;
@@ -225,17 +227,17 @@ export const parts: Part[] = [
 ];
 
 export const indents: Indent[] = [
-  { id: "1", spNo: "SP-2026-0098", indentNo: "IND-2026-0412", prNo: "PR-10045871", sapNo: "104000013", description: "Solenoid valve 24VDC", eta: "2027-01-15", status: "inTransit" },
-  { id: "2", spNo: "SP-2026-0095", indentNo: "IND-2026-0411", prNo: "PR-10045860", sapNo: "104000004", description: "Thermal overload relay LRD22", eta: "2027-02-01", status: "ordered" },
-  { id: "3", spNo: "SP-2026-0091", indentNo: "IND-2026-0405", sapNo: "104000010", description: "Terminal block 6mm²", status: "pending" },
-  { id: "4", spNo: "SP-2026-0087", indentNo: "IND-2026-0398", prNo: "PR-10045790", sapNo: "104000001", description: "MCB 3P 63A C-curve", eta: "2026-12-02", status: "delivered" },
+  { id: "1", partId: "13", spNo: "SP-2026-0098", indentNo: "IND-2026-0412", prNo: "PR-10045871", sapNo: "104000013", description: "Solenoid valve 24VDC", eta: "2027-01-15", status: "inTransit" },
+  { id: "2", partId: "4", spNo: "SP-2026-0095", indentNo: "IND-2026-0411", prNo: "PR-10045860", sapNo: "104000004", description: "Thermal overload relay LRD22", eta: "2027-02-01", status: "ordered" },
+  { id: "3", partId: "10", spNo: "SP-2026-0091", indentNo: "IND-2026-0405", sapNo: "104000010", description: "Terminal block 6mm²", status: "pending" },
+  { id: "4", partId: "1", spNo: "SP-2026-0087", indentNo: "IND-2026-0398", prNo: "PR-10045790", sapNo: "104000001", description: "MCB 3P 63A C-curve", eta: "2026-12-02", status: "delivered" },
   { id: "5", spNo: "SP-2026-0084", prNo: "PR-10045781", description: "VFD 15kW 400V", eta: "2027-03-10", status: "approved" },
 ];
 
 export const localOrders: LocalOrder[] = [
-  { id: "1", prNo: "PR-10045871", sapNo: "104000005", description: "Cable 4×16mm² Cu", deliveryDate: "2026-12-04" },
-  { id: "2", prNo: "PR-10045860", sapNo: "104000007", description: "PT100 temperature sensor", deliveryDate: "2026-12-01" },
-  { id: "3", prNo: "PR-10045822", sapNo: "104000009", description: "Limit switch XCK" },
+  { id: "1", partId: "5", prNo: "PR-10045871", sapNo: "104000005", description: "Cable 4×16mm² Cu", deliveryDate: "2026-12-04" },
+  { id: "2", partId: "11", prNo: "PR-10045860", sapNo: "104000007", description: "PT100 temperature sensor", deliveryDate: "2026-12-01" },
+  { id: "3", partId: "12", prNo: "PR-10045822", sapNo: "104000009", description: "Limit switch XCK" },
   { id: "4", prNo: "PR-10045810", description: "Contactor 40A 230VAC coil", deliveryDate: "2026-11-22" },
 ];
 

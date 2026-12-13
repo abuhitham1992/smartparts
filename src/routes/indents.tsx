@@ -6,7 +6,7 @@ import { DataTable } from "@/components/data-table";
 import { TrackingToolbar, dash } from "@/components/tracking-toolbar";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useI18n } from "@/lib/i18n";
-import { spStatuses, type SpStatus } from "@/lib/mock-data";
+import { sapNumber, spStatuses, type SpStatus } from "@/lib/mock-data";
 import { compact, filterIndents } from "@/lib/tracking";
 import type { DictKey } from "@/lib/translations";
 
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/indents")({
 
 function IndentsPage() {
   const { t, dir } = useI18n();
-  const { indents, setIndents } = useInventory();
+  const { indents, setIndents, parts } = useInventory();
   const { q = "", status } = Route.useSearch();
   const navigate = Route.useNavigate();
   const rows = filterIndents(indents, q, status);

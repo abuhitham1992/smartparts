@@ -11,6 +11,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { PageHeader, StatusBadge } from "@/components/page";
 import { DataTable } from "@/components/data-table";
 import { PartFormDialog, readImage } from "@/components/part-form-dialog";
+import { PartRequests } from "@/components/part-requests";
 import { useI18n } from "@/lib/i18n";
 import { criticalityOf, sapNumber, stockStatus, unitPrice, type Criticality, type Part } from "@/lib/mock-data";
 import { excelHeaders, matchImage, mergeRows, partToRow } from "@/lib/parts-io";
@@ -152,6 +153,7 @@ function PartsPage() {
                   <span className="font-mono text-lg font-semibold">{p.qty}</span>
                   <StatusBadge value={stockStatus(p)} />
                 </div>
+                <PartRequests partId={p.id} heading />
                 <div className="flex justify-between text-xs text-muted-foreground">
                   <span className="font-mono">{p.location}</span>
                   <span>{fmt(unitPrice(p))}</span>
