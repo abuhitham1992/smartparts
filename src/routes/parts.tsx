@@ -169,6 +169,7 @@ function PartsPage() {
             { key: "partImage", cell: (p) => <div className="grid size-9 place-items-center overflow-hidden rounded bg-muted">{p.image ? <img src={p.image} alt="" className="size-full object-cover" /> : <Package className="size-4 text-muted-foreground" />}</div> },
             { key: "partNameEn", cell: (p) => <span className="font-medium">{p.nameEn}</span> },
             { key: "descAr", cell: (p) => <span dir="rtl">{p.nameAr}</span> },
+            { key: "purchaseRequests", cell: (p) => <PartRequests partId={p.id} /> },
             { key: "sapNumber", cell: (p) => <span className="font-mono text-xs">{sapNumber(p)}</span> },
             { key: "partNo", cell: (p) => <span className="font-mono text-xs">{p.code}</span> },
             { key: "quantity", cell: (p) => <span className="font-mono">{p.qty}</span> },

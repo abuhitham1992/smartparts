@@ -39,12 +39,35 @@ function OrdersPage() {
             title="newLocalOrder"
             optional
             fields={[
+              {
+                key: "partId",
+                label: "linkedPart",
+                options: parts.map((part) => part.id),
+                optionLabel: (id) => {
+                  const part = parts.find((item) => item.id === id);
+                  return part ? `${part.code} — ${part.nameEn} / ${part.nameAr}` : id;
+                },
+              },
               { key: "prNo", label: "prNo" },
               { key: "sapNo", label: "sapNoCol" },
               { key: "description", label: "partDescription" },
               { key: "deliveryDate", label: "deliveryDate", type: "date" },
             ]}
-            onSave={(d) => setOrders((prev) => [{ id: crypto.randomUUID(), ...compact(d) }, ...prev])}
+            onSave={(d) => {
+              const { partId, ...fields } = d;
+              const part = parts.find((item) => item.id === partId);
+              const values = compact(fields);
+              setOrders((prev) => [
+                {
+                  id: crypto.randomUUID(),
+                  ...values,
+                  ...(part ? { partId: part.id } : {}),
+                  ...(part && !values["description"] ? { description: part.nameEn } : {}),
+                  ...(part && !values["sapNo"] ? { sapNo: sapNumber(part) } : {}),
+                },
+                ...prev,
+              ]);
+            }}
           />
         }
       />

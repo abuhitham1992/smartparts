@@ -43,6 +43,15 @@ function IndentsPage() {
             title="newSp"
             optional
             fields={[
+              {
+                key: "partId",
+                label: "linkedPart",
+                options: parts.map((part) => part.id),
+                optionLabel: (id) => {
+                  const part = parts.find((item) => item.id === id);
+                  return part ? `${part.code} — ${part.nameEn} / ${part.nameAr}` : id;
+                },
+              },
               { key: "spNo", label: "spNo" },
               { key: "indentNo", label: "spIndentNo" },
               { key: "prNo", label: "prNo" },
@@ -51,12 +60,22 @@ function IndentsPage() {
               { key: "eta", label: "eta", type: "date" },
               { key: "status", label: "spStatus", options: spStatuses, optionLabel: (o) => t(o as DictKey) },
             ]}
-            onSave={(d) =>
+            onSave={(d) => {
+              const { partId, status, ...fields } = d;
+              const part = parts.find((item) => item.id === partId);
+              const values = compact(fields);
               setIndents((prev) => [
-                { id: crypto.randomUUID(), ...compact(d), status: d["status"] as SpStatus | undefined },
+                {
+                  id: crypto.randomUUID(),
+                  ...values,
+                  ...(part ? { partId: part.id } : {}),
+                  ...(part && !values["description"] ? { description: part.nameEn } : {}),
+                  ...(part && !values["sapNo"] ? { sapNo: sapNumber(part) } : {}),
+                  status: status as SpStatus | undefined,
+                },
                 ...prev,
-              ])
-            }
+              ]);
+            }}
           />
         }
       />
