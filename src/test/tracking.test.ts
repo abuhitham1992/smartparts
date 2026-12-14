@@ -22,12 +22,20 @@ describe("tracking", () => {
   it("searches local orders by PR", () => {
     expect(filterOrders([{ id: "1", prNo: "PR-7" }, { id: "2" }], "pr-7")).toHaveLength(1);
   });
-  it("shows an SP/Indent beside only its linked spare part", () => {
-    const linked = [{ id: "sp1", partId: "part-1", spNo: "SP-1" }, { id: "sp2", partId: "part-2", spNo: "SP-2" }];
-    expect(indentsForPart(linked, "part-1").map((row) => row.spNo)).toEqual(["SP-1"]);
+  it("shows an SP/Indent beside the spare part with the same SAP number", () => {
+    const linked = [
+      { id: "sp1", sapNo: " 104000001 ", spNo: "SP-1" },
+      { id: "sp2", sapNo: "104000002", spNo: "SP-2" },
+      { id: "sp3", spNo: "SP-3" },
+    ];
+    expect(indentsForPart(linked, "104000001").map((row) => row.spNo)).toEqual(["SP-1"]);
   });
-  it("shows a local order beside only its linked spare part", () => {
-    const linked = [{ id: "pr1", partId: "part-1", prNo: "PR-1" }, { id: "pr2", prNo: "PR-2" }];
-    expect(ordersForPart(linked, "part-1").map((row) => row.prNo)).toEqual(["PR-1"]);
+  it("shows a local order beside the spare part with the same SAP number", () => {
+    const linked = [
+      { id: "pr1", sapNo: "104000001", prNo: "PR-1" },
+      { id: "pr2", sapNo: "10400000", prNo: "PR-2" },
+      { id: "pr3", prNo: "PR-3" },
+    ];
+    expect(ordersForPart(linked, "104000001").map((row) => row.prNo)).toEqual(["PR-1"]);
   });
 });

@@ -38,3 +38,4 @@ use the editor.
 - Search photo analysis uses bounded catalog data and direct visual/label inspection in a server function; never invent catalog IDs or claim calibrated confidence, because catalog photos may be missing.
 - Camera streams belong to the camera control and stop on capture, close and unmount; native device capture remains available when live camera access fails.
 - Record stock movements through InventoryProvider.recordMovement and applyMovement so quantities and unread activity entries update together; why: one shared log keeps the dashboard and notification center consistent.
+- Link SP/Indents and local orders to spare parts only through normalized, non-empty SAP number equality; why: the SAP number is the shared business key, so catalog IDs or fuzzy matches must not create links.

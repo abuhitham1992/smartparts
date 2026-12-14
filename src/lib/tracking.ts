@@ -19,14 +19,25 @@ export function filterOrders(rows: LocalOrder[], query: string) {
   return rows.filter((r) => matches([r.prNo, r.sapNo, r.description], query));
 }
 
-/** Returns only external procurement requests explicitly linked to this catalog part. */
-export function indentsForPart(rows: Indent[], partId: string) {
-  return rows.filter((row) => row.partId === partId);
+/** Normalizes SAP numbers for exact matching without whitespace or letter-case differences. */
+export function normalizeSapNumber(value: string | undefined) {
+  return value?.replace(/\s+/g, "").toLocaleUpperCase() ?? "";
 }
 
-/** Returns only local purchase requests explicitly linked to this catalog part. */
-export function ordersForPart(rows: LocalOrder[], partId: string) {
-  return rows.filter((row) => row.partId === partId);
+/** Matches only two present, equal SAP numbers; partial or empty values never link records. */
+export function sameSapNumber(left: string | undefined, right: string | undefined) {
+  const normalizedLeft = normalizeSapNumber(left);
+  return normalizedLeft !== "" && normalizedLeft === normalizeSapNumber(right);
+}
+
+/** Returns external procurement requests whose SAP number matches this catalog part. */
+export function indentsForPart(rows: Indent[], partSapNo: string) {
+  return rows.filter((row) => sameSapNumber(row.sapNo, partSapNo));
+}
+
+/** Returns local purchase requests whose SAP number matches this catalog part. */
+export function ordersForPart(rows: LocalOrder[], partSapNo: string) {
+  return rows.filter((row) => sameSapNumber(row.sapNo, partSapNo));
 }
 
 /** Builds a record from form values, keeping only fields the user actually filled in. */

@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/page";
 import { DataTable } from "@/components/data-table";
 import { TrackingToolbar, dash } from "@/components/tracking-toolbar";
 import { useI18n } from "@/lib/i18n";
-import { compact, filterOrders } from "@/lib/tracking";
+import { compact, filterOrders, sameSapNumber } from "@/lib/tracking";
 import { sapNumber } from "@/lib/mock-data";
 
 export const Route = createFileRoute("/orders")({
@@ -39,31 +39,19 @@ function OrdersPage() {
             title="newLocalOrder"
             optional
             fields={[
-              {
-                key: "partId",
-                label: "linkedPart",
-                options: parts.map((part) => part.id),
-                optionLabel: (id) => {
-                  const part = parts.find((item) => item.id === id);
-                  return part ? `${part.code} — ${part.nameEn} / ${part.nameAr}` : id;
-                },
-              },
               { key: "prNo", label: "prNo" },
               { key: "sapNo", label: "sapNoCol" },
               { key: "description", label: "partDescription" },
               { key: "deliveryDate", label: "deliveryDate", type: "date" },
             ]}
             onSave={(d) => {
-              const { partId, ...fields } = d;
-              const part = parts.find((item) => item.id === partId);
-              const values = compact(fields);
+              const values = compact(d);
+              const part = parts.find((item) => sameSapNumber(sapNumber(item), values["sapNo"]));
               setOrders((prev) => [
                 {
                   id: crypto.randomUUID(),
                   ...values,
-                  ...(part ? { partId: part.id } : {}),
                   ...(part && !values["description"] ? { description: part.nameEn } : {}),
-                  ...(part && !values["sapNo"] ? { sapNo: sapNumber(part) } : {}),
                 },
                 ...prev,
               ]);

@@ -153,7 +153,7 @@ function PartsPage() {
                   <span className="font-mono text-lg font-semibold">{p.qty}</span>
                   <StatusBadge value={stockStatus(p)} />
                 </div>
-                <PartRequests partId={p.id} heading />
+                <PartRequests sapNo={sapNumber(p)} heading />
                 <div className="flex justify-between text-xs text-muted-foreground">
                   <span className="font-mono">{p.location}</span>
                   <span>{fmt(unitPrice(p))}</span>
@@ -169,7 +169,7 @@ function PartsPage() {
             { key: "partImage", cell: (p) => <div className="grid size-9 place-items-center overflow-hidden rounded bg-muted">{p.image ? <img src={p.image} alt="" className="size-full object-cover" /> : <Package className="size-4 text-muted-foreground" />}</div> },
             { key: "partNameEn", cell: (p) => <span className="font-medium">{p.nameEn}</span> },
             { key: "descAr", cell: (p) => <span dir="rtl">{p.nameAr}</span> },
-            { key: "purchaseRequests", cell: (p) => <PartRequests partId={p.id} /> },
+            { key: "purchaseRequests", cell: (p) => <PartRequests sapNo={sapNumber(p)} /> },
             { key: "sapNumber", cell: (p) => <span className="font-mono text-xs">{sapNumber(p)}</span> },
             { key: "partNo", cell: (p) => <span className="font-mono text-xs">{p.code}</span> },
             { key: "quantity", cell: (p) => <span className="font-mono">{p.qty}</span> },

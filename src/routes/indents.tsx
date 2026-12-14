@@ -7,7 +7,7 @@ import { TrackingToolbar, dash } from "@/components/tracking-toolbar";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useI18n } from "@/lib/i18n";
 import { sapNumber, spStatuses, type SpStatus } from "@/lib/mock-data";
-import { compact, filterIndents } from "@/lib/tracking";
+import { compact, filterIndents, sameSapNumber } from "@/lib/tracking";
 import type { DictKey } from "@/lib/translations";
 
 export const Route = createFileRoute("/indents")({
@@ -43,15 +43,6 @@ function IndentsPage() {
             title="newSp"
             optional
             fields={[
-              {
-                key: "partId",
-                label: "linkedPart",
-                options: parts.map((part) => part.id),
-                optionLabel: (id) => {
-                  const part = parts.find((item) => item.id === id);
-                  return part ? `${part.code} — ${part.nameEn} / ${part.nameAr}` : id;
-                },
-              },
               { key: "spNo", label: "spNo" },
               { key: "indentNo", label: "spIndentNo" },
               { key: "prNo", label: "prNo" },
@@ -61,16 +52,14 @@ function IndentsPage() {
               { key: "status", label: "spStatus", options: spStatuses, optionLabel: (o) => t(o as DictKey) },
             ]}
             onSave={(d) => {
-              const { partId, status, ...fields } = d;
-              const part = parts.find((item) => item.id === partId);
+              const { status, ...fields } = d;
               const values = compact(fields);
+              const part = parts.find((item) => sameSapNumber(sapNumber(item), values["sapNo"]));
               setIndents((prev) => [
                 {
                   id: crypto.randomUUID(),
                   ...values,
-                  ...(part ? { partId: part.id } : {}),
                   ...(part && !values["description"] ? { description: part.nameEn } : {}),
-                  ...(part && !values["sapNo"] ? { sapNo: sapNumber(part) } : {}),
                   status: status as SpStatus | undefined,
                 },
                 ...prev,

@@ -5,12 +5,12 @@ import { useI18n } from "@/lib/i18n";
 import { useInventory } from "@/lib/inventory-state";
 import { indentsForPart, ordersForPart } from "@/lib/tracking";
 
-/** Shows every procurement request linked to a catalog part. */
-export function PartRequests({ partId, heading = false }: { partId: string; heading?: boolean }) {
+/** Shows every procurement request with the same SAP number as the catalog part. */
+export function PartRequests({ sapNo, heading = false }: { sapNo: string; heading?: boolean }) {
   const { indents, orders } = useInventory();
   const { t } = useI18n();
-  const linkedIndents = indentsForPart(indents, partId);
-  const linkedOrders = ordersForPart(orders, partId);
+  const linkedIndents = indentsForPart(indents, sapNo);
+  const linkedOrders = ordersForPart(orders, sapNo);
 
   if (!linkedIndents.length && !linkedOrders.length) {
     return heading ? null : <span className="text-muted-foreground">—</span>;
