@@ -10,7 +10,7 @@ import { sapNumber, spStatuses, type SpStatus } from "@/lib/mock-data";
 import { compact, filterIndents, sameSapNumber } from "@/lib/tracking";
 import type { DictKey } from "@/lib/translations";
 
-export const Route = createFileRoute("/indents")({
+export const Route = createFileRoute("/_access/indents")({
   validateSearch: (search: Record<string, unknown>): { q?: string | undefined; status?: SpStatus | undefined } => ({
     ...(typeof search["q"] === "string" && search["q"] ? { q: search["q"] } : {}),
     ...(spStatuses.includes(search["status"] as SpStatus) ? { status: search["status"] as SpStatus } : {}),

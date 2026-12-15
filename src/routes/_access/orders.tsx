@@ -8,7 +8,7 @@ import { useI18n } from "@/lib/i18n";
 import { compact, filterOrders, sameSapNumber } from "@/lib/tracking";
 import { sapNumber } from "@/lib/mock-data";
 
-export const Route = createFileRoute("/orders")({
+export const Route = createFileRoute("/_access/orders")({
   validateSearch: (search: Record<string, unknown>): { q?: string | undefined } =>
     typeof search["q"] === "string" && search["q"] ? { q: search["q"] } : {},
   head: () => ({

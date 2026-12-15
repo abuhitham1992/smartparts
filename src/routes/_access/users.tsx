@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/page";
 import { DataTable } from "@/components/data-table";
 import { useI18n } from "@/lib/i18n";
 
-export const Route = createFileRoute("/users")({
+export const Route = createFileRoute("/_access/users")({
   head: () => ({
     meta: [
       { title: "Users — Smart Spare Parts" },

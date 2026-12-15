@@ -10,100 +10,116 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AssistantRouteImport } from './routes/assistant'
-import { Route as IndentsRouteImport } from './routes/indents'
-import { Route as NotificationsRouteImport } from './routes/notifications'
-import { Route as OrdersRouteImport } from './routes/orders'
-import { Route as PartsRouteImport } from './routes/parts'
-import { Route as SapRouteImport } from './routes/sap'
-import { Route as SearchRouteImport } from './routes/search'
-import { Route as UsersRouteImport } from './routes/users'
+import { Route as AccessRouteImport } from './routes/_access'
+import { Route as AccessAssistantRouteImport } from './routes/_access/assistant'
+import { Route as AccessDashboardRouteImport } from './routes/_access/dashboard'
+import { Route as AccessIndentsRouteImport } from './routes/_access/indents'
+import { Route as AccessNotificationsRouteImport } from './routes/_access/notifications'
+import { Route as AccessOrdersRouteImport } from './routes/_access/orders'
+import { Route as AccessPartsRouteImport } from './routes/_access/parts'
+import { Route as AccessSapRouteImport } from './routes/_access/sap'
+import { Route as AccessSearchRouteImport } from './routes/_access/search'
+import { Route as AccessUsersRouteImport } from './routes/_access/users'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AssistantRoute = AssistantRouteImport.update({
+const AccessRoute = AccessRouteImport.update({
+  id: '/_access',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccessAssistantRoute = AccessAssistantRouteImport.update({
   id: '/assistant',
   path: '/assistant',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AccessRoute,
 } as any)
-const IndentsRoute = IndentsRouteImport.update({
+const AccessDashboardRoute = AccessDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AccessRoute,
+} as any)
+const AccessIndentsRoute = AccessIndentsRouteImport.update({
   id: '/indents',
   path: '/indents',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AccessRoute,
 } as any)
-const NotificationsRoute = NotificationsRouteImport.update({
+const AccessNotificationsRoute = AccessNotificationsRouteImport.update({
   id: '/notifications',
   path: '/notifications',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AccessRoute,
 } as any)
-const OrdersRoute = OrdersRouteImport.update({
+const AccessOrdersRoute = AccessOrdersRouteImport.update({
   id: '/orders',
   path: '/orders',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AccessRoute,
 } as any)
-const PartsRoute = PartsRouteImport.update({
+const AccessPartsRoute = AccessPartsRouteImport.update({
   id: '/parts',
   path: '/parts',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AccessRoute,
 } as any)
-const SapRoute = SapRouteImport.update({
+const AccessSapRoute = AccessSapRouteImport.update({
   id: '/sap',
   path: '/sap',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AccessRoute,
 } as any)
-const SearchRoute = SearchRouteImport.update({
+const AccessSearchRoute = AccessSearchRouteImport.update({
   id: '/search',
   path: '/search',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AccessRoute,
 } as any)
-const UsersRoute = UsersRouteImport.update({
+const AccessUsersRoute = AccessUsersRouteImport.update({
   id: '/users',
   path: '/users',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AccessRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/assistant': typeof AssistantRoute
-  '/indents': typeof IndentsRoute
-  '/notifications': typeof NotificationsRoute
-  '/orders': typeof OrdersRoute
-  '/parts': typeof PartsRoute
-  '/sap': typeof SapRoute
-  '/search': typeof SearchRoute
-  '/users': typeof UsersRoute
+  '/assistant': typeof AccessAssistantRoute
+  '/dashboard': typeof AccessDashboardRoute
+  '/indents': typeof AccessIndentsRoute
+  '/notifications': typeof AccessNotificationsRoute
+  '/orders': typeof AccessOrdersRoute
+  '/parts': typeof AccessPartsRoute
+  '/sap': typeof AccessSapRoute
+  '/search': typeof AccessSearchRoute
+  '/users': typeof AccessUsersRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/assistant': typeof AssistantRoute
-  '/indents': typeof IndentsRoute
-  '/notifications': typeof NotificationsRoute
-  '/orders': typeof OrdersRoute
-  '/parts': typeof PartsRoute
-  '/sap': typeof SapRoute
-  '/search': typeof SearchRoute
-  '/users': typeof UsersRoute
+  '/assistant': typeof AccessAssistantRoute
+  '/dashboard': typeof AccessDashboardRoute
+  '/indents': typeof AccessIndentsRoute
+  '/notifications': typeof AccessNotificationsRoute
+  '/orders': typeof AccessOrdersRoute
+  '/parts': typeof AccessPartsRoute
+  '/sap': typeof AccessSapRoute
+  '/search': typeof AccessSearchRoute
+  '/users': typeof AccessUsersRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/assistant': typeof AssistantRoute
-  '/indents': typeof IndentsRoute
-  '/notifications': typeof NotificationsRoute
-  '/orders': typeof OrdersRoute
-  '/parts': typeof PartsRoute
-  '/sap': typeof SapRoute
-  '/search': typeof SearchRoute
-  '/users': typeof UsersRoute
+  '/_access': typeof AccessRouteWithChildren
+  '/_access/assistant': typeof AccessAssistantRoute
+  '/_access/dashboard': typeof AccessDashboardRoute
+  '/_access/indents': typeof AccessIndentsRoute
+  '/_access/notifications': typeof AccessNotificationsRoute
+  '/_access/orders': typeof AccessOrdersRoute
+  '/_access/parts': typeof AccessPartsRoute
+  '/_access/sap': typeof AccessSapRoute
+  '/_access/search': typeof AccessSearchRoute
+  '/_access/users': typeof AccessUsersRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/assistant'
+    | '/dashboard'
     | '/indents'
     | '/notifications'
     | '/orders'
@@ -115,6 +131,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/assistant'
+    | '/dashboard'
     | '/indents'
     | '/notifications'
     | '/orders'
@@ -125,26 +142,21 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
-    | '/assistant'
-    | '/indents'
-    | '/notifications'
-    | '/orders'
-    | '/parts'
-    | '/sap'
-    | '/search'
-    | '/users'
+    | '/_access'
+    | '/_access/assistant'
+    | '/_access/dashboard'
+    | '/_access/indents'
+    | '/_access/notifications'
+    | '/_access/orders'
+    | '/_access/parts'
+    | '/_access/sap'
+    | '/_access/search'
+    | '/_access/users'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AssistantRoute: typeof AssistantRoute
-  IndentsRoute: typeof IndentsRoute
-  NotificationsRoute: typeof NotificationsRoute
-  OrdersRoute: typeof OrdersRoute
-  PartsRoute: typeof PartsRoute
-  SapRoute: typeof SapRoute
-  SearchRoute: typeof SearchRoute
-  UsersRoute: typeof UsersRoute
+  AccessRoute: typeof AccessRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -156,75 +168,109 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/assistant': {
-      id: '/assistant'
+    '/_access': {
+      id: '/_access'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AccessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_access/assistant': {
+      id: '/_access/assistant'
       path: '/assistant'
       fullPath: '/assistant'
-      preLoaderRoute: typeof AssistantRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AccessAssistantRouteImport
+      parentRoute: typeof AccessRoute
     }
-    '/indents': {
-      id: '/indents'
+    '/_access/dashboard': {
+      id: '/_access/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AccessDashboardRouteImport
+      parentRoute: typeof AccessRoute
+    }
+    '/_access/indents': {
+      id: '/_access/indents'
       path: '/indents'
       fullPath: '/indents'
-      preLoaderRoute: typeof IndentsRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AccessIndentsRouteImport
+      parentRoute: typeof AccessRoute
     }
-    '/notifications': {
-      id: '/notifications'
+    '/_access/notifications': {
+      id: '/_access/notifications'
       path: '/notifications'
       fullPath: '/notifications'
-      preLoaderRoute: typeof NotificationsRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AccessNotificationsRouteImport
+      parentRoute: typeof AccessRoute
     }
-    '/orders': {
-      id: '/orders'
+    '/_access/orders': {
+      id: '/_access/orders'
       path: '/orders'
       fullPath: '/orders'
-      preLoaderRoute: typeof OrdersRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AccessOrdersRouteImport
+      parentRoute: typeof AccessRoute
     }
-    '/parts': {
-      id: '/parts'
+    '/_access/parts': {
+      id: '/_access/parts'
       path: '/parts'
       fullPath: '/parts'
-      preLoaderRoute: typeof PartsRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AccessPartsRouteImport
+      parentRoute: typeof AccessRoute
     }
-    '/sap': {
-      id: '/sap'
+    '/_access/sap': {
+      id: '/_access/sap'
       path: '/sap'
       fullPath: '/sap'
-      preLoaderRoute: typeof SapRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AccessSapRouteImport
+      parentRoute: typeof AccessRoute
     }
-    '/search': {
-      id: '/search'
+    '/_access/search': {
+      id: '/_access/search'
       path: '/search'
       fullPath: '/search'
-      preLoaderRoute: typeof SearchRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AccessSearchRouteImport
+      parentRoute: typeof AccessRoute
     }
-    '/users': {
-      id: '/users'
+    '/_access/users': {
+      id: '/_access/users'
       path: '/users'
       fullPath: '/users'
-      preLoaderRoute: typeof UsersRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AccessUsersRouteImport
+      parentRoute: typeof AccessRoute
     }
   }
 }
 
+interface AccessRouteChildren {
+  AccessAssistantRoute: typeof AccessAssistantRoute
+  AccessDashboardRoute: typeof AccessDashboardRoute
+  AccessIndentsRoute: typeof AccessIndentsRoute
+  AccessNotificationsRoute: typeof AccessNotificationsRoute
+  AccessOrdersRoute: typeof AccessOrdersRoute
+  AccessPartsRoute: typeof AccessPartsRoute
+  AccessSapRoute: typeof AccessSapRoute
+  AccessSearchRoute: typeof AccessSearchRoute
+  AccessUsersRoute: typeof AccessUsersRoute
+}
+
+const AccessRouteChildren: AccessRouteChildren = {
+  AccessAssistantRoute: AccessAssistantRoute,
+  AccessDashboardRoute: AccessDashboardRoute,
+  AccessIndentsRoute: AccessIndentsRoute,
+  AccessNotificationsRoute: AccessNotificationsRoute,
+  AccessOrdersRoute: AccessOrdersRoute,
+  AccessPartsRoute: AccessPartsRoute,
+  AccessSapRoute: AccessSapRoute,
+  AccessSearchRoute: AccessSearchRoute,
+  AccessUsersRoute: AccessUsersRoute,
+}
+
+const AccessRouteWithChildren =
+  AccessRoute._addFileChildren(AccessRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AssistantRoute: AssistantRoute,
-  IndentsRoute: IndentsRoute,
-  NotificationsRoute: NotificationsRoute,
-  OrdersRoute: OrdersRoute,
-  PartsRoute: PartsRoute,
-  SapRoute: SapRoute,
-  SearchRoute: SearchRoute,
-  UsersRoute: UsersRoute,
+  AccessRoute: AccessRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

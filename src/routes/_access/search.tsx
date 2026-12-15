@@ -18,7 +18,7 @@ import { standardSearch, catalogMatches, type ImageMatch } from "@/lib/search-pa
 import { prepareSearchImage } from "@/lib/search-photo";
 import { searchImage } from "@/lib/image-search.functions";
 
-export const Route = createFileRoute("/search")({
+export const Route = createFileRoute("/_access/search")({
   validateSearch: (search: Record<string, unknown>) => ({
     q: typeof search["q"] === "string" ? search["q"] : "",
     mode: search["mode"] === "camera" ? "camera" : search["mode"] === "image" || search["mode"] === "smart" ? "image" : "basic",

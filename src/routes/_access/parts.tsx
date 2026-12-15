@@ -16,7 +16,7 @@ import { useI18n } from "@/lib/i18n";
 import { criticalityOf, sapNumber, stockStatus, unitPrice, type Criticality, type Part } from "@/lib/mock-data";
 import { excelHeaders, matchImage, mergeRows, partToRow } from "@/lib/parts-io";
 
-export const Route = createFileRoute("/parts")({
+export const Route = createFileRoute("/_access/parts")({
   validateSearch: (search: Record<string, unknown>) => ({
     q: typeof search["q"] === "string" ? search["q"] : "",
     view: search["view"] === "list" ? ("list" as const) : ("grid" as const),

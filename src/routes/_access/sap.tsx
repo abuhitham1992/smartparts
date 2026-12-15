@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHeader } from "@/components/page";
 import { useI18n } from "@/lib/i18n";
 
-export const Route = createFileRoute("/sap")({
+export const Route = createFileRoute("/_access/sap")({
   head: () => ({
     meta: [
       { title: "SAP S/4HANA — Smart Spare Parts" },

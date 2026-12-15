@@ -8,7 +8,7 @@ import { PageHeader } from "@/components/page";
 import { useI18n } from "@/lib/i18n";
 import { smartSearch } from "@/lib/mock-data";
 
-export const Route = createFileRoute("/assistant")({
+export const Route = createFileRoute("/_access/assistant")({
   head: () => ({
     meta: [
       { title: "AI Assistant — Smart Spare Parts" },

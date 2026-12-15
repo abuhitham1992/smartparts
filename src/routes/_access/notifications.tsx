@@ -39,7 +39,7 @@ type Search = {
   q?: string | undefined;
 };
 
-export const Route = createFileRoute("/notifications")({
+export const Route = createFileRoute("/_access/notifications")({
   validateSearch: (s: Record<string, unknown>): Search => ({
     ...(s["tab"] === "alerts" ? { tab: "alerts" as const } : {}),
     ...(movementTypes.includes(s["type"] as MovementType) ? { type: s["type"] as MovementType } : {}),
