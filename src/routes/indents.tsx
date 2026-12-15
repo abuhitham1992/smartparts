@@ -92,6 +92,7 @@ function IndentsPage() {
           </SelectContent>
         </Select>
       </TrackingToolbar>
+      <div className="[&_th:first-child]:sticky [&_th:first-child]:start-0 [&_th:first-child]:z-10 [&_th:first-child]:bg-card [&_td:first-child]:sticky [&_td:first-child]:start-0 [&_td:first-child]:z-10 [&_td:first-child]:bg-card">
       <DataTable
         rows={rows}
         cols={[
@@ -104,6 +105,7 @@ function IndentsPage() {
           { key: "spStatus", cell: (r) => (r.status ? <StatusBadge value={r.status} /> : dash()) },
         ]}
       />
+      </div>
       {rows.length === 0 && <p className="py-8 text-center text-sm text-muted-foreground">{t("noRecords")}</p>}
     </div>
   );
