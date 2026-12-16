@@ -10,7 +10,7 @@
 - [x] Complete notifications activity log, movement recording, filters and read state
 - [x] Verify movement flows and mobile Arabic layout
 - [x] Link SP/Indents and local orders to catalog parts by matching SAP numbers and show them in Spare Parts
-- [ ] Enable secure sign-in and master permissions (confirmed master email and display names)
-- [ ] Add new-user approval/rejection and enforce approved-user view-only access
-- [ ] Add master access-request notifications (internal app notifications)
+- [x] Enable secure sign-in and master permissions (confirmed master email and display names)
+- [x] Add new-user approval/rejection and enforce approved-user view-only access
+- [x] Add master access-request notifications (internal app notifications)
 - [ ] Verify master, pending, rejected and view-only access flows

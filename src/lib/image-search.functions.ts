@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 const image = z.string().max(2_000_000).regex(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/);
 const input = z.object({
@@ -9,8 +10,12 @@ const input = z.object({
 const output = z.object({ matches: z.array(z.object({ id: z.string(), similarity: z.number(), reasonEn: z.string(), reasonAr: z.string(), basis: z.enum(["visual", "attributes", "label"]) })), observationEn: z.string(), observationAr: z.string() });
 
 export const searchImage = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
   .inputValidator((value: unknown) => input.parse(value))
-  .handler(async ({ data }) => {
+  .handler(async ({ data, context }) => {
+    // Only the master and approved users may use the catalog photo analysis.
+    const { data: allowed } = await context.supabase.rpc("can_view_inventory");
+    if (!allowed) return { matches: [], observationEn: "", observationAr: "", error: true };
     try {
       const { streamResponse } = await import("@lovable.dev/ai-gateway");
       const content: Array<{ type: "input_text"; text: string } | { type: "input_image"; image_url: string; detail: "auto" }> = [

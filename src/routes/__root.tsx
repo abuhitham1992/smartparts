@@ -142,8 +142,8 @@ function RootComponent() {
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
       if (!["SIGNED_IN", "SIGNED_OUT", "USER_UPDATED"].includes(event)) return;
-      if (event === "SIGNED_OUT") queryClient.clear();
-      void router.invalidate();
+      // Clear cached records only after the redirect away from protected pages has finished.
+      void router.invalidate().then(() => { if (event === "SIGNED_OUT") queryClient.clear(); });
       if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
     });
     return () => subscription.unsubscribe();

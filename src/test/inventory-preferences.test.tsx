@@ -2,7 +2,6 @@ import { fireEvent, render, screen, waitFor, cleanup } from "@testing-library/re
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { I18nProvider, useI18n } from "@/lib/i18n";
 import { ThemeProvider, useTheme } from "@/lib/theme";
-import { InventoryProvider, useInventory } from "@/lib/inventory-state";
 
 function Preferences() {
   const { lang, dir, toggleLang } = useI18n();
@@ -57,49 +56,4 @@ describe("Requested localization and appearance", () => {
     fireEvent.click(screen.getByText("theme"));
     expect(document.documentElement.classList.contains("dark")).toBe(false);
   });
-});
-function InventoryWriter() {
-  const { setParts } = useInventory();
-  return (
-    <button
-      onClick={() =>
-        setParts((parts) => [
-          ...parts,
-          {
-            id: "check",
-            code: "TEST-63A",
-            nameEn: "Test breaker",
-            nameAr: "قاطع اختبار",
-            category: "Breakers",
-            manufacturer: "Test",
-            qty: 9,
-            minQty: 2,
-            location: "A-1",
-            tags: [],
-          },
-        ])
-      }
-    >
-      Add record
-    </button>
-  );
-}
-function InventoryReader() {
-  const { parts } = useInventory();
-  return (
-    <output data-testid="record">
-      {parts.find((part) => part.code === "TEST-63A")?.qty ?? "missing"}
-    </output>
-  );
-}
-it("shares added inventory between independent screen consumers", () => {
-  render(
-    <InventoryProvider>
-      <InventoryWriter />
-      <InventoryReader />
-    </InventoryProvider>,
-  );
-  expect(screen.getByTestId("record").textContent).toBe("missing");
-  fireEvent.click(screen.getByText("Add record"));
-  expect(screen.getByTestId("record").textContent).toBe("9");
 });

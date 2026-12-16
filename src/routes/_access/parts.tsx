@@ -13,6 +13,7 @@ import { DataTable } from "@/components/data-table";
 import { PartFormDialog, readImage } from "@/components/part-form-dialog";
 import { PartRequests } from "@/components/part-requests";
 import { useI18n } from "@/lib/i18n";
+import { useAccess } from "@/lib/access";
 import { criticalityOf, sapNumber, stockStatus, unitPrice, type Criticality, type Part } from "@/lib/mock-data";
 import { excelHeaders, matchImage, mergeRows, partToRow } from "@/lib/parts-io";
 
@@ -42,6 +43,7 @@ const critTone: Record<Criticality, string> = {
 
 function PartsPage() {
   const { parts, setParts } = useInventory();
+  const { canManage } = useAccess();
   const { t, lang } = useI18n();
   const { q, view } = Route.useSearch();
   const navigate = Route.useNavigate();
@@ -107,13 +109,13 @@ function PartsPage() {
                 <Button size="sm" variant="outline"><FileSpreadsheet /><span className="hidden sm:inline">Excel</span></Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem onSelect={() => excelRef.current?.click()}><Upload />{t("excelImport")}</DropdownMenuItem>
+                {canManage && <DropdownMenuItem onSelect={() => excelRef.current?.click()}><Upload />{t("excelImport")}</DropdownMenuItem>}
                 <DropdownMenuItem onSelect={() => void writeBook(parts.map(partToRow), "spare-parts.xlsx")}><Download />{t("excelExport")}</DropdownMenuItem>
                 <DropdownMenuItem onSelect={() => void writeBook([["Circuit breaker 3P 63A", "قاطع ثلاثي 63 أمبير", "104000099", "NSX63-3P", 10, "Critical", 85, "A-01-02"]], "spare-parts-template.xlsx")}><FileSpreadsheet />{t("excelTemplate")}</DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => imgRef.current?.click()}><Images />{t("bulkImages")}</DropdownMenuItem>
+                {canManage && <DropdownMenuItem onSelect={() => imgRef.current?.click()}><Images />{t("bulkImages")}</DropdownMenuItem>}
               </DropdownMenuContent>
             </DropdownMenu>
-            <Button size="sm" onClick={() => edit()}><Plus />{t("addPart")}</Button>
+            {canManage && <Button size="sm" onClick={() => edit()}><Plus />{t("addPart")}</Button>}
           </div>
         }
       />
@@ -140,7 +142,7 @@ function PartsPage() {
               <div className="relative grid aspect-[4/3] place-items-center bg-muted">
                 {p.image ? <img src={p.image} alt={p.nameEn} className="size-full object-cover" /> : <Package className="size-10 text-muted-foreground/60" />}
                 <div className="absolute start-2 top-2"><Crit p={p} /></div>
-                <Button size="icon" variant="secondary" className="absolute end-2 top-2 size-8" aria-label={t("editPart")} onClick={() => edit(p)}><Pencil /></Button>
+                {canManage && <Button size="icon" variant="secondary" className="absolute end-2 top-2 size-8" aria-label={t("editPart")} onClick={() => edit(p)}><Pencil /></Button>}
               </div>
               <div className="grid gap-1.5 p-3">
                 <div className="truncate text-sm font-semibold" title={p.nameEn}>{p.nameEn}</div>
@@ -177,7 +179,7 @@ function PartsPage() {
             { key: "priceUsd", cell: (p) => fmt(unitPrice(p)) },
             { key: "storageLocation", cell: (p) => <span className="font-mono text-xs">{p.location}</span> },
             { key: "status", cell: (p) => <StatusBadge value={stockStatus(p)} /> },
-            { key: "actions", cell: (p) => <Button size="icon" variant="ghost" className="size-8" aria-label={t("editPart")} onClick={() => edit(p)}><Pencil /></Button> },
+            ...(canManage ? [{ key: "actions" as const, cell: (p: Part) => <Button size="icon" variant="ghost" className="size-8" aria-label={t("editPart")} onClick={() => edit(p)}><Pencil /></Button> }] : []),
           ]}
         />
       )}

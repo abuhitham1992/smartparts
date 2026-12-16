@@ -12,6 +12,7 @@ import { PageHeader, StatusBadge } from "@/components/page";
 import { PartFormDialog } from "@/components/part-form-dialog";
 import { CameraSearch } from "@/components/camera-search";
 import { useI18n } from "@/lib/i18n";
+import { useAccess } from "@/lib/access";
 import { useInventory } from "@/lib/inventory-state";
 import { sapNumber, stockStatus, criticalityOf, type Part } from "@/lib/mock-data";
 import { standardSearch, catalogMatches, type ImageMatch } from "@/lib/search-parts";
@@ -35,6 +36,7 @@ export const Route = createFileRoute("/_access/search")({
 
 function SearchPage() {
   const { parts, setParts } = useInventory();
+  const { canManage } = useAccess();
   const { t, lang, dir, dataLabel } = useI18n();
   const { q, mode } = Route.useSearch();
   const navigate = Route.useNavigate();
@@ -105,7 +107,7 @@ function SearchPage() {
             <div className="min-w-0 flex-1"><h3 className="break-words font-semibold">{lang === "ar" ? p.nameAr : p.nameEn}</h3><p className="mt-1 break-all font-mono text-xs text-muted-foreground" dir="ltr">{p.code}</p><p className="mt-1 text-xs text-muted-foreground">{t("sapNumber")}: <bdi className="font-mono">{sapNumber(p)}</bdi></p><div className="mt-2"><StatusBadge value={stockStatus(p)} /></div></div>
           </div>
           {match && <div className="mt-4 space-y-2 border-t pt-3"><div className="flex justify-between gap-2 text-xs"><span>{t(match.basis)}</span><span className="font-mono font-semibold text-primary">{match.similarity}%</span></div><progress max={100} value={match.similarity} aria-label={t("similarity")} className="h-1.5 w-full accent-primary" /><p className="text-sm text-muted-foreground">{lang === "ar" ? match.reasonAr : match.reasonEn}</p></div>}
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3"><span className="text-xs text-muted-foreground">{t("quantity")}: {p.qty} · <bdi>{p.location}</bdi></span><div className="flex gap-1"><Button variant="ghost" size="icon" className="text-foreground" title={t("itemDetails")} aria-label={`${t("itemDetails")}: ${p.nameEn}`} onClick={()=>setDetails(p.id)}><Eye className="size-4" /></Button><Button variant="ghost" size="icon" className="text-foreground" title={t("editPart")} aria-label={`${t("editPart")}: ${p.nameEn}`} onClick={()=>setEditing(p.id)}><Pencil className="size-4" /></Button></div></div>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3"><span className="text-xs text-muted-foreground">{t("quantity")}: {p.qty} · <bdi>{p.location}</bdi></span><div className="flex gap-1"><Button variant="ghost" size="icon" className="text-foreground" title={t("itemDetails")} aria-label={`${t("itemDetails")}: ${p.nameEn}`} onClick={()=>setDetails(p.id)}><Eye className="size-4" /></Button>{canManage && <Button variant="ghost" size="icon" className="text-foreground" title={t("editPart")} aria-label={`${t("editPart")}: ${p.nameEn}`} onClick={()=>setEditing(p.id)}><Pencil className="size-4" /></Button>}</div></div>
         </CardContent></Card>;
       })}
     </div>
@@ -114,7 +116,7 @@ function SearchPage() {
       <dl className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-x-4 gap-y-3 text-sm">{[
         [t("partNameEn"),detail.nameEn], [t("descAr"),detail.nameAr], [t("sapNumber"),sapNumber(detail)], [t("partNo"),detail.code], [t("quantity"),String(detail.qty)], [t("minQty"),String(detail.minQty)], [t("criticality"),t(criticalityOf(detail))], [t("priceUsd"),detail.unitPriceUsd == null ? "—" : `$${detail.unitPriceUsd.toFixed(2)}`], [t("storageLocation"),detail.location], [t("category"),dataLabel(detail.category)], [t("manufacturer"),detail.manufacturer],
       ].map(([label,value])=><div key={label} className="contents"><dt className="text-muted-foreground">{label}</dt><dd className="break-words font-medium"><bdi>{value}</bdi></dd></div>)}</dl>
-      <Button onClick={()=>{setEditing(detail.id);setDetails(undefined);}}><Pencil className="size-4" />{t("editPart")}</Button>
+      {canManage && <Button onClick={()=>{setEditing(detail.id);setDetails(undefined);}}><Pencil className="size-4" />{t("editPart")}</Button>}
     </>}</DialogContent></Dialog>
     <PartFormDialog open={!!editPart} onOpenChange={o=>{if(!o) setEditing(undefined);}} part={editPart} onSave={changes=>{if(editPart) setParts(prev=>prev.map(p=>p.id===editPart.id?{...p,...changes}:p));}} />
   </div>;

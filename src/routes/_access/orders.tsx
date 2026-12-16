@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/page";
 import { DataTable } from "@/components/data-table";
 import { TrackingToolbar, dash } from "@/components/tracking-toolbar";
 import { useI18n } from "@/lib/i18n";
+import { useAccess } from "@/lib/access";
 import { compact, filterOrders, sameSapNumber } from "@/lib/tracking";
 import { sapNumber } from "@/lib/mock-data";
 
@@ -29,12 +30,13 @@ function OrdersPage() {
   const { orders, setOrders, parts } = useInventory();
   const { q = "" } = Route.useSearch();
   const navigate = Route.useNavigate();
+  const { canManage } = useAccess();
   const rows = filterOrders(orders, q);
   return (
     <div>
       <PageHeader
         title="navOrders"
-        action={
+        action={canManage && (
           <EntryDialog
             title="newLocalOrder"
             optional
@@ -57,7 +59,7 @@ function OrdersPage() {
               ]);
             }}
           />
-        }
+        )}
       />
       <TrackingToolbar
         q={q}

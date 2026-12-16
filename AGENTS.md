@@ -29,7 +29,9 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 ## Application architecture
-- Keep demo records in the shared InventoryProvider so changes are reflected across pages; replace its boundary with connected data when integrating services.
+- Inventory records live in Lovable Cloud and reach pages only through InventoryProvider (src/lib/inventory-state.tsx); why: one boundary keeps pages in sync and applies the access rules.
+- Every inventory page sits under the `_access` route, which requires sign-in plus approval; roles live in `user_roles` and writes are restricted by database policies, not only hidden controls; why: view-only access must hold for direct requests too.
+- Pure access rules live in src/lib/access-rules.ts with tests; database access decisions go through `decide_access`; why: one audited path for approving or rejecting users.
 - Keep localization and theme preferences in separate providers, persisting only these preferences in browser storage to avoid mixing demo records with real data.
 - Each content section has its own TanStack route with leaf metadata; keep search filters in route search parameters so navigation preserves them.
 - Treat SAP sync and assistant results as explicitly demo-only until real services are connected; never show a successful real connection without verification.

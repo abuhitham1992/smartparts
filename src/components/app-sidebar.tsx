@@ -24,10 +24,11 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { useI18n } from "@/lib/i18n";
+import { useAccess } from "@/lib/access";
 import type { DictKey } from "@/lib/translations";
 
 const ops: { key: DictKey; url: string; icon: typeof Package }[] = [
-  { key: "navDashboard", url: "/", icon: LayoutDashboard },
+  { key: "navDashboard", url: "/dashboard", icon: LayoutDashboard },
   { key: "navParts", url: "/parts", icon: Package },
   { key: "navSearch", url: "/search", icon: Search },
   { key: "navIndents", url: "/indents", icon: ClipboardList },
@@ -43,6 +44,7 @@ const sys: typeof ops = [
 export function AppSidebar() {
   const { t, dir } = useI18n();
   const { setOpenMobile } = useSidebar();
+  const { canManage } = useAccess();
   const path = useRouterState({ select: (r) => r.location.pathname });
   const group = (label: DictKey, items: typeof ops) => (
     <SidebarGroup>
@@ -83,7 +85,7 @@ export function AppSidebar() {
       </SidebarHeader>
       <SidebarContent>
         {group("groupOperations", ops)}
-        {group("groupSystem", sys)}
+        {group("groupSystem", canManage ? sys : sys.filter((item) => item.url !== "/users"))}
       </SidebarContent>
     </Sidebar>
   );

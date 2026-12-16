@@ -1,49 +1,63 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
-import {
-  parts as seedParts,
-  indents as seedIndents,
-  localOrders as seedOrders,
-  users as seedUsers,
-  notifications as seedNotices,
-  movements as seedMovements,
-  type Movement,
-  type Part,
-  type Indent,
-  type LocalOrder,
-  type AppUser,
-  type Notice,
-} from "./mock-data";
+import { createContext, useContext, type ReactNode } from "react";
+import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+import type { Json } from "@/integrations/supabase/types";
+import { useAccess } from "./access";
+import { useI18n } from "./i18n";
+import { inventoryOptions, writeRows, type InventoryData, type InventoryTable } from "./inventory-cloud";
+import type { Movement } from "./mock-data";
 import { applyMovement } from "./movements";
 
+type Update<T> = T[] | ((prev: T[]) => T[]);
+
+/** Shared inventory records, read from Lovable Cloud. Only the master's changes are written. */
 function useInventoryState() {
-  const [parts, setParts] = useState<Part[]>(seedParts);
-  const [indents, setIndents] = useState<Indent[]>(seedIndents);
-  const [orders, setOrders] = useState<LocalOrder[]>(seedOrders);
-  const [users, setUsers] = useState<AppUser[]>(seedUsers);
-  const [notices, setNotices] = useState<Notice[]>(seedNotices);
-  const [movements, setMovements] = useState<Movement[]>(seedMovements);
+  const { userId, canManage } = useAccess();
+  const { t } = useI18n();
+  const client = useQueryClient();
+  const options = inventoryOptions(userId);
+  const { data } = useSuspenseQuery(options);
+  const current = () => client.getQueryData(options.queryKey) ?? data;
+  const failed = () => {
+    toast.error(t("saveFailed"));
+    void client.invalidateQueries({ queryKey: options.queryKey });
+  };
+  const setter =
+    <K extends keyof InventoryData>(key: K, table: InventoryTable) =>
+    (next: Update<InventoryData[K][number]>) => {
+      if (!canManage) return;
+      const state = current();
+      const before = state[key] as InventoryData[K][number][];
+      const after = typeof next === "function" ? next(before) : next;
+      client.setQueryData(options.queryKey, { ...state, [key]: after } as InventoryData);
+      writeRows(table, before, after).catch(failed);
+    };
   /** Records a stock movement: updates the part's quantity and logs an unread activity entry. */
   const recordMovement = (m: Omit<Movement, "id" | "at" | "read">) => {
-    const result = applyMovement(parts, m);
+    if (!canManage) return { ok: false as const, error: "invalid" as const };
+    const state = current();
+    const result = applyMovement(state.parts, m);
     if (!result.ok) return result;
-    setParts(result.parts);
-    setMovements((prev) => [{ ...m, id: crypto.randomUUID(), at: new Date().toISOString(), read: false }, ...prev]);
+    client.setQueryData(options.queryKey, {
+      ...state,
+      parts: result.parts,
+      movements: [{ ...m, id: crypto.randomUUID(), at: new Date().toISOString(), read: false }, ...state.movements],
+    });
+    void supabase.rpc("record_stock_movement", { movement: m as unknown as Json }).then(({ error }) => {
+      if (error) failed();
+      else void client.invalidateQueries({ queryKey: options.queryKey });
+    });
     return result;
   };
   return {
-    movements,
-    setMovements,
+    ...data,
     recordMovement,
-    parts,
-    setParts,
-    indents,
-    setIndents,
-    orders,
-    setOrders,
-    users,
-    setUsers,
-    notices,
-    setNotices,
+    setParts: setter("parts", "parts"),
+    setIndents: setter("indents", "indents"),
+    setOrders: setter("orders", "local_orders"),
+    setMovements: setter("movements", "stock_movements"),
+    setNotices: setter("notices", "stock_notices"),
   };
 }
 const InventoryContext = createContext<ReturnType<typeof useInventoryState> | null>(null);

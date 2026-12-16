@@ -25,7 +25,7 @@ export async function writeRows<T extends { id: string }>(table: InventoryTable,
   const changed = after.filter(row => JSON.stringify(row) !== JSON.stringify(before.find(old => old.id === row.id)));
   const removed = before.filter(row => !after.some(next => next.id === row.id));
   for (let i=0; i<changed.length; i+=50) {
-    const { error } = await supabase.from(table).upsert(changed.slice(i,i+50).map(row => ({ id: row.id, data: row as unknown as Json })));
+    const { error } = await supabase.from(table).upsert(changed.slice(i,i+50).map(row => ({ id: row.id, data: row as unknown as Exclude<Json, null> })));
     if (error) throw error;
   }
   if (removed.length) { const { error } = await supabase.from(table).delete().in("id", removed.map(row => row.id)); if (error) throw error; }

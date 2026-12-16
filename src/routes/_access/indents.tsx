@@ -6,6 +6,7 @@ import { DataTable } from "@/components/data-table";
 import { TrackingToolbar, dash } from "@/components/tracking-toolbar";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useI18n } from "@/lib/i18n";
+import { useAccess } from "@/lib/access";
 import { sapNumber, spStatuses, type SpStatus } from "@/lib/mock-data";
 import { compact, filterIndents, sameSapNumber } from "@/lib/tracking";
 import type { DictKey } from "@/lib/translations";
@@ -33,12 +34,13 @@ function IndentsPage() {
   const { indents, setIndents, parts } = useInventory();
   const { q = "", status } = Route.useSearch();
   const navigate = Route.useNavigate();
+  const { canManage } = useAccess();
   const rows = filterIndents(indents, q, status);
   return (
     <div>
       <PageHeader
         title="navIndents"
-        action={
+        action={canManage && (
           <EntryDialog
             title="newSp"
             optional
@@ -66,7 +68,7 @@ function IndentsPage() {
               ]);
             }}
           />
-        }
+        )}
       />
       <TrackingToolbar
         q={q}

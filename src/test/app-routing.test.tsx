@@ -18,6 +18,11 @@ describe("App routing", () => {
     "/users",
   ])("matches requested section %s", (path) => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    // Every inventory section sits behind the sign-in and approval gate.
+    expect(router.matchRoutes(path).at(-1)?.routeId).toBe(`/_access${path}`);
+  });
+  it.each(["/auth", "/reset-password", "/access-waiting"])("keeps %s reachable without approval", (path) => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes(path).at(-1)?.routeId).toBe(path);
   });
   it("matches a page for / instead of falling back to not found", () => {

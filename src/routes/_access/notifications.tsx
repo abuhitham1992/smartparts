@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import {
   AlertTriangle,
   ArrowDownLeft,
@@ -29,6 +30,7 @@ import {
 } from "@/components/ui/dialog";
 import { PageHeader } from "@/components/page";
 import { useI18n } from "@/lib/i18n";
+import { pendingCountOptions, useAccess } from "@/lib/access";
 import { movementTypes, type MovementType } from "@/lib/mock-data";
 import { filterMovements, isOutbound, type ReadFilter } from "@/lib/movements";
 
@@ -64,6 +66,8 @@ const alertIcons = { stock: AlertTriangle, indent: ClipboardList, sap: RefreshCw
 function NotificationsPage() {
   const { t, lang, dir, dataLabel } = useI18n();
   const { movements, setMovements, notices, setNotices, parts } = useInventory();
+  const { canManage } = useAccess();
+  const { data: pendingAccess = 0 } = useQuery({ ...pendingCountOptions(), enabled: canManage });
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const set = (patch: Partial<Search>) =>
@@ -83,6 +87,15 @@ function NotificationsPage() {
   return (
     <div className="max-w-4xl">
       <PageHeader title="navNotifications" />
+      {canManage && pendingAccess > 0 && (
+        <Card className="mb-4 border-s-4 border-s-primary" data-testid="access-alert">
+          <CardContent className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 p-3">
+            <span className="min-w-0 text-sm font-medium">{t("accessRequests")}: <span className="font-mono">{pendingAccess}</span></span>
+            <Button asChild size="sm"><Link to="/users">{t("reviewRequests")}</Link></Button>
+          </CardContent>
+        </Card>
+      )}
+      {canManage && (
           <div className="mb-4 flex flex-wrap gap-2">
             <Button
               size="sm"
@@ -98,6 +111,7 @@ function NotificationsPage() {
             </Button>
             <MovementDialog />
           </div>
+      )}
       <Tabs
         dir={dir}
         value={alertsTab ? "alerts" : "log"}
@@ -175,9 +189,11 @@ function NotificationsPage() {
                     </div>
                     <div className="flex flex-col items-center gap-1 sm:flex-row sm:gap-2">
                       <span className="font-mono text-sm" dir="ltr">{out ? "−" : "+"}{m.qty}</span>
+                      {canManage && (
                       <Button size="icon" variant="ghost" aria-label={m.read ? t("markUnread") : t("markRead")} title={m.read ? t("markUnread") : t("markRead")} onClick={() => toggle(m.id)}>
                         {m.read ? <MailCheck className="size-4" /> : <Mail className="size-4" />}
                       </Button>
+                      )}
                     </div>
                   </CardContent>
                 </Card>

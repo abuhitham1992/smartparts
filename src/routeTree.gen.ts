@@ -11,6 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccessRouteImport } from './routes/_access'
+import { Route as AccessWaitingRouteImport } from './routes/access-waiting'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AccessAssistantRouteImport } from './routes/_access/assistant'
 import { Route as AccessDashboardRouteImport } from './routes/_access/dashboard'
 import { Route as AccessIndentsRouteImport } from './routes/_access/indents'
@@ -28,6 +31,21 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const AccessRoute = AccessRouteImport.update({
   id: '/_access',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccessWaitingRoute = AccessWaitingRouteImport.update({
+  id: '/access-waiting',
+  path: '/access-waiting',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AccessAssistantRoute = AccessAssistantRouteImport.update({
@@ -78,6 +96,9 @@ const AccessUsersRoute = AccessUsersRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/access-waiting': typeof AccessWaitingRoute
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/assistant': typeof AccessAssistantRoute
   '/dashboard': typeof AccessDashboardRoute
   '/indents': typeof AccessIndentsRoute
@@ -90,6 +111,9 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/access-waiting': typeof AccessWaitingRoute
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/assistant': typeof AccessAssistantRoute
   '/dashboard': typeof AccessDashboardRoute
   '/indents': typeof AccessIndentsRoute
@@ -104,6 +128,9 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_access': typeof AccessRouteWithChildren
+  '/access-waiting': typeof AccessWaitingRoute
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/_access/assistant': typeof AccessAssistantRoute
   '/_access/dashboard': typeof AccessDashboardRoute
   '/_access/indents': typeof AccessIndentsRoute
@@ -118,6 +145,9 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/access-waiting'
+    | '/auth'
+    | '/reset-password'
     | '/assistant'
     | '/dashboard'
     | '/indents'
@@ -130,6 +160,9 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/access-waiting'
+    | '/auth'
+    | '/reset-password'
     | '/assistant'
     | '/dashboard'
     | '/indents'
@@ -143,6 +176,9 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_access'
+    | '/access-waiting'
+    | '/auth'
+    | '/reset-password'
     | '/_access/assistant'
     | '/_access/dashboard'
     | '/_access/indents'
@@ -157,6 +193,9 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccessRoute: typeof AccessRouteWithChildren
+  AccessWaitingRoute: typeof AccessWaitingRoute
+  AuthRoute: typeof AuthRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -173,6 +212,27 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AccessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/access-waiting': {
+      id: '/access-waiting'
+      path: '/access-waiting'
+      fullPath: '/access-waiting'
+      preLoaderRoute: typeof AccessWaitingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_access/assistant': {
@@ -271,6 +331,9 @@ const AccessRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccessRoute: AccessRouteWithChildren,
+  AccessWaitingRoute: AccessWaitingRoute,
+  AuthRoute: AuthRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
